@@ -141,9 +141,7 @@ Understanding when to group multiple mock classes in one file:
 - When a main class has `Register()` methods for event listeners, include ALL related event interface mocks in the same file
 - Example: `ManagerMock.h` contains:
   - `ManagerImplMock` (main interface)
-  - `IManagerEventsImplMock` (because Host has `Register(IManagerEvents*)`)
-  - `IManagerEventsImplMock` (because Host has `Register(IManagerEvents*)`)
-  - `IManagerEventsImplMock`, `IManagerEventsImplMock`, etc. (all event interfaces Manager can register)
+  - `IManagerEventsImplMock` (for the distinct `IManagerEvents` callbacks registered by `Manager`)
 
 **Pattern 2: Related Helper Classes**
 - Multiple classes from the same wrapper file that work together

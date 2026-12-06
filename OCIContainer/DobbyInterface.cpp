@@ -813,13 +813,16 @@ void DobbyInterface::stateListenerStandard(int32_t descriptor, const std::string
 {
     DobbyInterface* __this = const_cast<DobbyInterface*>(reinterpret_cast<const DobbyInterface*>(_this));
 
-    if (state == IDobbyProxyEvents::ContainerState::Running)
+    if (state != IDobbyProxyEvents::ContainerState::Stopped)
     {
         __this->onContainerStateChanged(descriptor, name, state);
-        __this->onContainerStarted(descriptor, name);
+
+        if (state == IDobbyProxyEvents::ContainerState::Running)
+        {
+            __this->onContainerStarted(descriptor, name);
+        }
     }
-    // ContainerStopped is handled by stateListener (WithStatus) which fires
-    // first (STOPPED_WITH_STATUS precedes STOPPED) and carries the exit code.
+    // ContainerStopped is handled by stateListener (WithStatus) with its exit code.
 }
 
 void DobbyInterface::stateListener(int32_t descriptor, const std::string& name, IDobbyProxyEvents::ContainerState state, int32_t exitCode, const void* _this)
