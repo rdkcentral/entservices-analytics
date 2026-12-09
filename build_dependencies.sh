@@ -26,14 +26,14 @@ cd ..
 ###########################################
 # Clone the required repositories
 
-TESTFRAMEWORK_COMMIT_SHA="99a09f96dcd42fe131033772c0c0c28478bc8aa4"
+TESTFRAMEWORK_COMMIT_SHA="2.1.7"
 
 git clone --branch R4.4.3 https://github.com/rdkcentral/ThunderTools.git
 git clone --branch R4.4.1 https://github.com/rdkcentral/Thunder.git
 
-git clone --branch develop https://github.com/rdkcentral/entservices-apis.git
+git clone --branch main https://github.com/rdkcentral/entservices-apis.git
 
-git clone --branch develop https://github.com/rdkcentral/entservices-testframework.git
+git clone --branch 2.1.7 https://github.com/rdkcentral/entservices-testframework.git
 git -C entservices-testframework checkout "$TESTFRAMEWORK_COMMIT_SHA"
 
 ############################
